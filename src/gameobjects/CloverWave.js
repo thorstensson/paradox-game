@@ -44,8 +44,8 @@ const ENTRY_OFFSET = 150;
 const EDGE_AT = 0.3;
 
 // Pause between the bottom chain being gone and the top chain arriving, ms,
-// so the player has time to get up there.
-const TOP_DELAY = 2000;
+// so the player has time to get up there (Thomas, 2026-11-29; was 2000).
+const TOP_DELAY = 1000;
 
 // The top chain's clover that drops the bullet power-up when shot, by its
 // position in the chain, from 1 (Thomas, 2026-11-15).

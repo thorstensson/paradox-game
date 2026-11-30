@@ -4,7 +4,7 @@
 //    can hit it, and it glides to the middle height.
 // 2. The station moves out to the left, slower than in the level
 //    (Station.leave), and is gone once its end is off the left edge.
-// 3. Stars only, STARS_ONLY_MS: 1.5 screen widths at the level's pace.
+// 3. Stars only, STARS_ONLY_MS.
 // 4. The planet, saturn, slides in slowly from the right and eases to a stop
 //    with its middle on the right edge: about half of it on screen, the rest
 //    off past the edge. It keeps turning (saturn-loop). The stars slow down
@@ -28,9 +28,10 @@ const SCALE = 3;
 const PLANET_KEY = "saturn";
 const PLANET_ANIM = "saturn-loop";
 
-// Stars only, between the station being gone and the planet coming in, ms:
-// 1.5 screen widths (1920 px) at the level's 300 px/s (Station.js SPEED).
-const STARS_ONLY_MS = 1920 / 300 * 1000;
+// Stars only, between the station being gone and the planet coming in, ms.
+// 4400 (Thomas, 2026-11-30: 2 s shorter; was 6400, 1.5 screen widths, 1920
+// px, at the level's 300 px/s, Station.js SPEED).
+const STARS_ONLY_MS = 4400;
 
 // The planet's slide in, ms, easing to a stop as it arrives.
 const PLANET_MS = 8000;

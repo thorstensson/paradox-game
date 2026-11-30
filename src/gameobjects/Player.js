@@ -157,8 +157,17 @@ const START_X = -190;
 // After a lost ship, once the new one has flown in and is under control,
 // nothing can kill it for this long, ms, so it can get clear of what is
 // there -- a zap at a Station X restart, say -- instead of dying again at
-// once (Thomas, 2026-11-16). No blinking: the ship looks as usual.
-const SAFE_MS = 1000;
+// once (Thomas, 2026-11-16; 1000 until 2026-11-29). The ship blinks from
+// the start of its fly-in until then (BLINK_MS).
+const SAFE_MS = 500;
+
+// After a lost ship, the ship flashes FLASH_COLOUR (Phaser's fill tint), then
+// shows as usual, BLINK_MS each, from the start of its fly-in until SAFE_MS
+// is over (Thomas, 2026-11-29; was shown/hidden, then an alpha fade, then
+// white). The game's first fly-in does not flash. FLASH_COLOUR is the HUD's
+// first power-up blink colour (HudScene.js). Placeholders to tune by playing.
+const BLINK_MS = 100;
+const FLASH_COLOUR = 0xdae0ea;
 
 // Black kept between the top of the hull and the top of the playfield (the
 // HUD band), px.
@@ -553,8 +562,29 @@ export class Player extends Physics.Arcade.Sprite {
         this.speed_y = 0;
         this.bank = null;
         this.setBank("level", 0, true);
+
+        // Flashes FLASH_COLOUR and back from now until SAFE_MS is over, then
+        // shows as usual.
+        this.setTintFill(FLASH_COLOUR);
+
+        const blink = this.scene.time.addEvent({
+            delay: BLINK_MS,
+            loop: true,
+            callback: () => {
+                if (this.tintFill) {
+                    this.clearTint();
+                } else {
+                    this.setTintFill(FLASH_COLOUR);
+                }
+            }
+        });
+
         this.start(0, () => {
             this.safe_until = this.scene.time.now + SAFE_MS;
+            this.scene.time.delayedCall(SAFE_MS, () => {
+                blink.remove();
+                this.clearTint();
+            });
             onReady?.();
         });
     }

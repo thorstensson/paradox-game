@@ -53,7 +53,7 @@ const MAPS = [ "station-x", "station-x-1" ];
 // painted extent (paintedBox), as the delta's is.
 //
 // The station is a fast level: every alien flies at 715.8, 20% over the
-// delta's own 596.5 (the neutron's own wave flies at 477).
+// delta's own 596.5 (the neutron's own wave flies at 500).
 //
 // The station's own aliens (raider, xwing, enforcer, moon) have no wave of
 // their own yet: chain 7, one hit, 100 points, painted box -- placeholders
@@ -113,7 +113,7 @@ const DROPS = {
     "w1-enforcer-x1": { kind: "shield", at: 1 },
     "w1-moon-x1": { kind: "bullets", at: 2 },
     "w1-delta-top-x1": { kind: "missile", at: 2 },
-    // Electroball floaters, by their Name on the gun layer: the drop comes
+    // Electroball floaters, by their Name on the singles layer: the drop comes
     // out of its explosion when it is killed (Thomas, 2026-11-15).
     "e1-electroball-x1": { kind: "shield" },
     "e2-electroball-x2": { kind: "bullets" }
@@ -134,10 +134,14 @@ const GAP = 32 * SCALE;
 // The zaps, the electrifier bolts between two fangs, by texture key (the
 // .aseprite's name), each with its looping tag. A zap can't be shot; only its
 // painted pixels in the frame on show kill, so its empty frame is the gap to
-// fly through.
+// fly through. "sound": played each time its loop starts over, the moment it
+// fires again after its empty frame, while any part of it is on screen
+// (readZaps; Thomas, 2026-11-29: beam on the wavy zap only; electrodes and
+// lasers were tried on both and taken out the same day, too cheesy;
+// 2026-11-30: beam-small on the straight zap, the small lasers).
 const ZAPS = {
-    "zap-46px": { anim: "zap-46-loop" },
-    "zap-118px": { anim: "zap-118-loop" }
+    "zap-46px": { anim: "zap-46-loop", sound: "beam" },
+    "zap-118px": { anim: "zap-118-loop", sound: "beam-small" }
 };
 
 // The pods, by texture key (the .aseprite's name), placed on each map's gun
@@ -195,8 +199,9 @@ const PODS = {
     "gun-diamond": {
         diamond: true,
         frame: "__BASE",
-        // Twice the vulcan's (Thomas): four missiles kill it.
-        hits: 20,
+        // 100, to annoy the player while fighting the boss (Thomas,
+        // 2026-11-30; was 20, twice the vulcan's): 20 missiles kill it.
+        hits: 100,
         points: 100,
         bullet: "bullet-vulcan",
         bullet_anim: "bullet-vulcan-blink",
@@ -204,8 +209,8 @@ const PODS = {
         bullet_speed_right: 2 * SPEED
     },
 
-    // The electroball as a floater (Thomas, 2026-11-11): a point on the gun
-    // layer with Class electroball is its middle. It rides with the station
+    // The electroball as a floater (Thomas, 2026-11-11): a point on the
+    // singles layer with Class electroball is its middle. It rides with the station
     // and floats round that point (FLOAT_*), never fires. Hits and points as
     // the electroball in the waves: placeholders.
     electroball: {
@@ -488,6 +493,21 @@ export class Station {
 
             sprite.play({ key: ZAPS[key].anim, repeat: -1 });
 
+            // Its sound (ZAPS), as its loop starts over: Phaser sends
+            // animationrepeat when the loop reaches its end and begins again.
+            const sound = ZAPS[key].sound;
+
+            if (sound) {
+                sprite.on("animationrepeat", () => {
+                    const on_screen = sprite.x + sprite.displayWidth > 0
+                        && sprite.x < this.scene.scale.width;
+
+                    if (sprite.visible && on_screen) {
+                        playSound(this.scene, sound);
+                    }
+                });
+            }
+
             this.zaps.push({ sprite, key, x: offset + object.x, y: top });
         }
     }
@@ -508,13 +528,14 @@ export class Station {
         }
     }
 
-    // Every object on the map's gun layer whose picture is a pod (PODS)
-    // becomes one, hidden until start(). Tiled gives its bottom-left; the
+    // Every object on the map's gun and singles layers whose picture is a
+    // pod (PODS) becomes one, hidden until start(). The electroball floaters
+    // go on singles (Thomas, 2026-11-29). Tiled gives its bottom-left; the
     // sprite is placed by its centre.
     readPods(data, offset) {
-        const layer = data.layers.find((l) => l.name === "gun");
+        const layers = data.layers.filter((l) => l.name === "gun" || l.name === "singles");
 
-        for (const object of layer?.objects ?? []) {
+        for (const object of layers.flatMap((l) => l.objects)) {
             // A gun's picture in Tiled (gun, gun-inverted) is drawn from
             // gun-sheet. A point names its pod by its Class, and only a
             // floater is placed by a point.
@@ -591,10 +612,17 @@ export class Station {
             ));
             const path = new Curves.Spline(points);
 
+            // The line's own speed, screen px/s: its custom property "speed"
+            // in Tiled, if it has one, over the alien's own (Thomas,
+            // 2026-11-29: w1-enforcer-bottom-x1 at the delta's 715.8). Left
+            // out, empty or not a number: the alien's own speed.
+            const speed = Number(object.properties?.find((p) => p.name === "speed")?.value);
+
             this.routes.push({
                 name: object.name,
                 key: object.type,
                 alien,
+                speed: speed > 0 ? speed : alien.speed,
                 path,
                 length: path.getLength(),
                 start: points[0],
@@ -801,9 +829,9 @@ export class Station {
         this.ships = this.ships.filter((ship) => {
             const { route, sprite } = ship;
 
-            // Along the line at the alien's own speed, on the line where it
-            // was pinned when the chain woke.
-            ship.travelled += route.alien.speed * step;
+            // Along the line at its speed (the line's own, or else the
+            // alien's), on the line where it was pinned when the chain woke.
+            ship.travelled += route.speed * step;
 
             const point = this.along(route, ship.travelled);
             sprite.setPosition(route.pinned_x + point.x, point.y);

@@ -92,7 +92,7 @@
          "name":"station",
          "opacity":1,
          "type":"tilelayer",
-         "visible":false,
+         "visible":true,
          "width":528,
          "x":0,
          "y":0
@@ -231,10 +231,21 @@
                  "width":32,
                  "x":1940,
                  "y":160
-                }, 
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":10,
+         "name":"singles",
+         "objects":[
                 {
                  "height":0,
-                 "id":57,
+                 "id":74,
                  "name":"",
                  "opacity":1,
                  "point":true,
@@ -247,7 +258,7 @@
                 }, 
                 {
                  "height":0,
-                 "id":65,
+                 "id":75,
                  "name":"",
                  "opacity":1,
                  "point":true,
@@ -255,12 +266,12 @@
                  "type":"electroball",
                  "visible":true,
                  "width":0,
-                 "x":3778,
-                 "y":39
+                 "x":3775,
+                 "y":42
                 }, 
                 {
                  "height":0,
-                 "id":58,
+                 "id":76,
                  "name":"",
                  "opacity":1,
                  "point":true,
@@ -268,12 +279,12 @@
                  "type":"electroball",
                  "visible":true,
                  "width":0,
-                 "x":3865,
-                 "y":57
+                 "x":4036,
+                 "y":58
                 }, 
                 {
                  "height":0,
-                 "id":59,
+                 "id":77,
                  "name":"",
                  "opacity":1,
                  "point":true,
@@ -281,12 +292,25 @@
                  "type":"electroball",
                  "visible":true,
                  "width":0,
-                 "x":3851,
-                 "y":191
+                 "x":4004,
+                 "y":180
                 }, 
                 {
                  "height":0,
-                 "id":60,
+                 "id":78,
+                 "name":"",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"electroball",
+                 "visible":true,
+                 "width":0,
+                 "x":3967,
+                 "y":125
+                }, 
+                {
+                 "height":0,
+                 "id":79,
                  "name":"e2-electroball-x2",
                  "opacity":1,
                  "point":true,
@@ -294,25 +318,12 @@
                  "type":"electroball",
                  "visible":true,
                  "width":0,
-                 "x":3936,
-                 "y":149
+                 "x":3870,
+                 "y":183
                 }, 
                 {
                  "height":0,
-                 "id":61,
-                 "name":"",
-                 "opacity":1,
-                 "point":true,
-                 "rotation":0,
-                 "type":"electroball",
-                 "visible":true,
-                 "width":0,
-                 "x":3630,
-                 "y":194
-                }, 
-                {
-                 "height":0,
-                 "id":62,
+                 "id":80,
                  "name":"e1-electroball-x1",
                  "opacity":1,
                  "point":true,
@@ -320,12 +331,12 @@
                  "type":"electroball",
                  "visible":true,
                  "width":0,
-                 "x":3578,
-                 "y":125
+                 "x":3598,
+                 "y":169
                 }, 
                 {
                  "height":0,
-                 "id":63,
+                 "id":81,
                  "name":"",
                  "opacity":1,
                  "point":true,
@@ -333,8 +344,8 @@
                  "type":"electroball",
                  "visible":true,
                  "width":0,
-                 "x":3638,
-                 "y":54
+                 "x":3636,
+                 "y":56
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -379,7 +390,7 @@
                 {
                  "height":0,
                  "id":37,
-                 "name":"w1-delta-bottom-x1",
+                 "name":"w1-enforcer-bottom-x1",
                  "opacity":1,
                  "polyline":[
                         {
@@ -405,7 +416,7 @@
                          "value":""
                         }],
                  "rotation":0,
-                 "type":"delta",
+                 "type":"enforcer",
                  "visible":true,
                  "width":0,
                  "x":496,
@@ -487,32 +498,44 @@
                 }, 
                 {
                  "height":0,
-                 "id":40,
-                 "name":"w1-enforcer-x1",
+                 "id":83,
+                 "name":"w2-moon-x1",
                  "opacity":1,
                  "polyline":[
                         {
-                         "x":-50,
-                         "y":1
+                         "x":0,
+                         "y":0
                         }, 
                         {
-                         "x":-204,
-                         "y":41
+                         "x":-80,
+                         "y":-23
                         }, 
                         {
-                         "x":-247.071,
-                         "y":44
+                         "x":-137,
+                         "y":22
                         }, 
                         {
-                         "x":-277,
-                         "y":44
+                         "x":-211,
+                         "y":-24
+                        }, 
+                        {
+                         "x":-276,
+                         "y":26
+                        }, 
+                        {
+                         "x":-324,
+                         "y":-2
+                        }, 
+                        {
+                         "x":-361,
+                         "y":-2
                         }],
                  "rotation":0,
-                 "type":"enforcer",
+                 "type":"moon",
                  "visible":true,
                  "width":0,
-                 "x":1716,
-                 "y":100
+                 "x":1745,
+                 "y":122
                 }, 
                 {
                  "height":0,
@@ -762,8 +785,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":13,
-                 "y":120
+                 "x":10,
+                 "y":127
                 }, 
                 {
                  "height":0,
@@ -806,6 +829,19 @@
                 }, 
                 {
                  "height":0,
+                 "id":82,
+                 "name":"spawn-5",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2419,
+                 "y":129
+                }, 
+                {
+                 "height":0,
                  "id":12,
                  "name":"dev-start",
                  "opacity":1,
@@ -814,8 +850,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":3368,
-                 "y":121
+                 "x":76,
+                 "y":123
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -823,8 +859,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":10,
- "nextobjectid":66,
+ "nextlayerid":11,
+ "nextobjectid":84,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

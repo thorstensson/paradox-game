@@ -30,8 +30,8 @@ const HIT_BOX = { x: -13, y: -4, w: 26, h: 9 };
 
 // Horizontal speed, px/s, right to left. Three 20% steps up from the first
 // pass of 240 (240 -> 288 -> 346 -> 415), then 15% (-> 477): Delta is hard
-// because it is fast.
-const SPEED = 477;
+// because it is fast. Then 500 (Thomas, 2026-11-29).
+const SPEED = 500;
 
 // Time between neutrons in a chain, ms, worked out from SPEED so the gap
 // between their centres stays one neutron width (96px) at any speed.

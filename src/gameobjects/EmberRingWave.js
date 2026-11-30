@@ -10,15 +10,16 @@ import { paintedBox } from "./FirecometTrack";
 // The painted frames play the ember-ring-loop tag while Phaser turns the
 // sprite.
 //
-// It soaks up 50 hits, silently, then blows.
+// It soaks up HITS hits, silently, then blows.
 //
 // The numbers are a first pass, to be tuned by eye.
 
 // 64x64 native, drawn at 3x like every alien.
 const RING_SCALE = 3;
 
-// Bullets it soaks up before it blows.
-const HITS = 50;
+// Bullets it soaks up before it blows (Thomas, 2026-11-30: 50, then 300,
+// then 200).
+const HITS = 200;
 
 // Score for the kill.
 const POINTS = 2000;

@@ -16,6 +16,8 @@ import playerPowerupUrl from "./assets/audio/player-powerup.wav?url";
 import extraLifeUrl from "./assets/audio/extra-life.wav?url";
 import endbossAlertUrl from "./assets/audio/endboss-alert.wav?url";
 import yellowEnemyUrl from "./assets/audio/yellow-enemy.wav?url";
+import beamUrl from "./assets/audio/beam.wav?url";
+import beamSmallUrl from "./assets/audio/beam-small.wav?url";
 
 // Each sound by its key (the file's name), with its volume, 0 to 1.
 //
@@ -33,9 +35,17 @@ import yellowEnemyUrl from "./assets/audio/yellow-enemy.wav?url";
 // extra-life: the extra ship at 25000 (MainScene.addLife).
 // endboss-alert: as the station starts slowing to its stop, about 2 s before
 //   the boss slides in (Station.update).
+// beam: each time the zap-46px zap (the wavy lines) starts its crackle after
+//   its 1000 ms off, while any part of it is on screen (Station.js readZaps;
+//   Thomas, 2026-11-29).
+// beam-small: the same for the zap-118px zap (the straight lines, the small
+//   lasers that come after; Thomas, 2026-11-30).
+//
+// beam, beam-small and player-missile at 0.5 (Thomas, 2026-11-30; beam and
+// player-missile were 1).
 const SOUNDS = {
     "player-railgun": { url: playerRailgunUrl, volume: 1 },
-    "player-missile": { url: playerMissileUrl, volume: 1 },
+    "player-missile": { url: playerMissileUrl, volume: 0.5 },
     "stationx-guns": { url: stationxGunsUrl, volume: 1 },
     "enemy-explosion": { url: enemyExplosionUrl, volume: 1 },
     "player-explosion": { url: playerExplosionUrl, volume: 1 },
@@ -43,6 +53,8 @@ const SOUNDS = {
     "extra-life": { url: extraLifeUrl, volume: 1 },
     "endboss-alert": { url: endbossAlertUrl, volume: 1 },
     "yellow-enemy": { url: yellowEnemyUrl, volume: 1 },
+    "beam": { url: beamUrl, volume: 0.5 },
+    "beam-small": { url: beamSmallUrl, volume: 0.5 },
 };
 
 // The intro's music (Thomas, Reason and WaveLab, 2026-11-22): loops while

@@ -8,6 +8,10 @@
 // spin: degrees per second, clockwise; negative turns the other way.
 // drop: (hand-added) power-up the rock leaves when destroyed. Running the
 //    script again rewrites this file, so add these back by hand.
+//
+// Cut by hand 10 s shorter (Thomas, 2026-11-30): the last 40 rocks, x 37749
+// to 42939, taken out, so the belt ends at x 37654. Running the script again
+// brings them back.
 export const ASTEROID_BELT = [
     { x: 0, y: 26, rock: 2, spin: 30 },
     { x: 225, y: 458, rock: 1, spin: 19 },
@@ -402,44 +406,4 @@ export const ASTEROID_BELT = [
     { x: 37343, y: 36, rock: 1, spin: 15 },
     { x: 37486, y: 90, rock: 3, spin: -24 },
     { x: 37654, y: 342, rock: 3, spin: -12 },
-    { x: 37749, y: 372, rock: 3, spin: -26 },
-    { x: 37839, y: 335, rock: 3, spin: 26 },
-    { x: 37928, y: 34, rock: 2, spin: -17 },
-    { x: 38027, y: 640, rock: 2, spin: 15 },
-    { x: 38149, y: 85, rock: 3, spin: -22 },
-    { x: 38245, y: 384, rock: 2, spin: -26 },
-    { x: 38381, y: 481, rock: 3, spin: -19 },
-    { x: 38464, y: 128, rock: 2, spin: 20 },
-    { x: 38570, y: 421, rock: 3, spin: 15 },
-    { x: 38685, y: 679, rock: 3, spin: -29 },
-    { x: 38849, y: 416, rock: 2, spin: -25 },
-    { x: 38991, y: 450, rock: 2, spin: -16 },
-    { x: 39111, y: 90, rock: 2, spin: -22 },
-    { x: 39202, y: 45, rock: 3, spin: 16 },
-    { x: 39299, y: 561, rock: 3, spin: 28 },
-    { x: 39456, y: 106, rock: 1, spin: -27 },
-    { x: 39631, y: 393, rock: 3, spin: -27 },
-    { x: 39757, y: 166, rock: 1, spin: 16 },
-    { x: 39916, y: 97, rock: 3, spin: -29 },
-    { x: 40100, y: 204, rock: 1, spin: -16 },
-    { x: 40236, y: 204, rock: 1, spin: 26 },
-    { x: 40428, y: 378, rock: 2, spin: 26 },
-    { x: 40557, y: 679, rock: 3, spin: 30 },
-    { x: 40699, y: 101, rock: 2, spin: 28 },
-    { x: 40865, y: 99, rock: 1, spin: 20 },
-    { x: 41060, y: 424, rock: 1, spin: 28 },
-    { x: 41269, y: 531, rock: 3, spin: -21 },
-    { x: 41422, y: 144, rock: 2, spin: -20 },
-    { x: 41524, y: 192, rock: 1, spin: -22 },
-    { x: 41646, y: 326, rock: 1, spin: -27 },
-    { x: 41765, y: 675, rock: 1, spin: 17 },
-    { x: 41879, y: 555, rock: 2, spin: 17 },
-    { x: 41980, y: 617, rock: 3, spin: 12 },
-    { x: 42120, y: 472, rock: 3, spin: 13 },
-    { x: 42304, y: 659, rock: 1, spin: -17 },
-    { x: 42422, y: 237, rock: 1, spin: 21 },
-    { x: 42533, y: 494, rock: 2, spin: 15 },
-    { x: 42649, y: 443, rock: 2, spin: 21 },
-    { x: 42831, y: 210, rock: 1, spin: -19 },
-    { x: 42939, y: 89, rock: 1, spin: -13 },
 ];

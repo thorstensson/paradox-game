@@ -27,6 +27,15 @@ const POWERUP_SCALE = 3;
 // px/s, right to left: slow and steady.
 const SPEED = 140;
 
+// Caught, a drop flashes once in FLASH_COLOUR (Phaser's fill tint) for
+// FLASH_MS, drifting on and no longer catchable, then it is gone, with no
+// fade; its power and sound come at once, at the catch (Thomas, 2026-11-29).
+// Tried and dropped the same day: a staircase of alpha steps to zero, in
+// white and in its own colours (1, 0.67, 0.33 at 70 ms each). FLASH_MS is a
+// placeholder to tune by playing.
+const FLASH_COLOUR = 0xffffff;
+const FLASH_MS = 100;
+
 export class PowerUps {
 
     scene = null;
@@ -64,6 +73,18 @@ export class PowerUps {
                 return false;
             }
 
+            // Caught already: its flash runs out, then it is gone.
+            if (drop.flash_left !== undefined) {
+                drop.flash_left -= delta;
+
+                if (drop.flash_left <= 0) {
+                    drop.destroy();
+                    return false;
+                }
+
+                return true;
+            }
+
             box.setTo(
                 drop.x + this.hit_box.x * POWERUP_SCALE,
                 drop.y + this.hit_box.y * POWERUP_SCALE,
@@ -71,12 +92,12 @@ export class PowerUps {
                 this.hit_box.h * POWERUP_SCALE
             );
 
-            // Caught.
+            // Caught: the power and sound now, then the flash (FLASH_MS).
             if (player.touches(box)) {
                 player[KINDS[drop.kind].start]();
                 playSound(this.scene, "player-powerup");
-                drop.destroy();
-                return false;
+                drop.setTintFill(FLASH_COLOUR);
+                drop.flash_left = FLASH_MS;
             }
 
             return true;
